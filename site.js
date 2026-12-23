@@ -41,7 +41,10 @@ function home() {
   <section id="profile">${heading("ABOUT ME","自己紹介")}<p>${esc(profile.about)}</p>
     <dl><dt>好きなもの</dt><dd>${esc(profile.interests)}</dd><dt>使用言語</dt><dd>${esc(profile.skills)}</dd></dl>
     <div class="actions">${link(["2021年末の進捗動画",profile.video])}<a href="Activities.html">活動場所　→</a></div>
-  </section>`;
+  </section>
+  ${profile.mission?.length ? `<section id="mission">${heading("MY VISION","活動に込める思い")}
+    ${profile.mission.map(line => `<p>${esc(line)}</p>`).join("")}
+  </section>` : ""}`;
 }
 function content() {
   if(page==="index") return home();
